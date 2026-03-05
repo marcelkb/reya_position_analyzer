@@ -135,6 +135,6 @@ with results_col:
 with table_col:
     st.caption("Parsed Positions")
     st.table(
-        [{"Symbol": p["symbol"], "Type": p["type"], "Value": f"${p['value']:,.2f}"}
+        [{"Symbol": p["symbol"], "Type": p["type"], "Side": "Long" if p["value"] > 0 else "Short", "Value": f"${p['value']:,.2f}"}
          for p in positions]
     )
